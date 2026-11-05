@@ -346,7 +346,7 @@ function img(src,r,cls){const i=new Image();i.src=src;i.alt='';i.className=cls||
 for(let k=0;k<NB;k++){
   const el=document.createElement('div');el.className='bucket';el.style.width=G.full.w+'px';el.style.height=G.full.h+'px';
   const rot=document.createElement('div');rot.className='rot';rot.style.width=G.full.w+'px';rot.style.height=G.full.h+'px';rot.style.transformOrigin=`${G.pivot.x}px ${G.pivot.y}px`;
-  rot.append(img('assets/bucket-body-full.webp',G.bodyFull,'bf'),img('assets/bucket-body-empty.webp',G.bodyEmpty,'be'));
+  rot.append(img('assets/bucket-body-full-nibs.webp',G.bodyFull,'bf'),img('assets/bucket-body-empty.webp',G.bodyEmpty,'be'));
   el.append(rot,img('assets/bucket-top.webp',G.top));rail.appendChild(el);
   buckets.push({el,rot,base:KX+SP*(1-k),empty:k===0});if(k===0)el.classList.add('empty');
 }
@@ -369,7 +369,7 @@ function bucketStep(dt){
 
 /* ---------- falling cacao beans ---------- */
 const beanL=$('#beans');const beans=[];let acc=0;
-const BEAN_SRC=[...Array(9)].map((_,i)=>`assets/bean${i}.webp`);
+const BEAN_SRC=[...Array(9)].map((_,i)=>`assets/nib${i}.webp`);
 function bean(x,y,vx,vy,life,spin,size){const e=new Image();e.src=BEAN_SRC[Math.random()*9|0];e.className='bean';e.alt='';e.style.width=size+'px';beanL.appendChild(e);
   beans.push({e,x,y,vx,vy,r:Math.random()*360,vr:spin,life,size})}
 function spawnBeans(dt,angle){acc+=dt*34;const a=angle*Math.PI/180;const nx=Math.sin(a),ny=-Math.cos(a);
@@ -468,7 +468,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
 if(reduce){steamAcc=40;steamStep(1.2,0)}
 
 /* ---------- preloader ---------- */
-const SRC=['assets/bg.webp','assets/window-poster.webp','assets/bucket-top.webp','assets/bucket-body-full.webp','assets/bucket-body-empty.webp','assets/box-card.webp','assets/box-wood.webp',...Array.from({length:13},(_,i)=>`assets/st${pad(i+1)}.webp`),...BEAN_SRC];
+const SRC=['assets/bg.webp','assets/window-poster.webp','assets/bucket-top.webp','assets/bucket-body-full-nibs.webp','assets/bucket-body-empty.webp','assets/box-card.webp','assets/box-wood.webp',...Array.from({length:13},(_,i)=>`assets/st${pad(i+1)}.webp`),...BEAN_SRC];
 let done=0;const segs=[...document.querySelectorAll('#lbar i')];const t0=performance.now();
 function tickLoad(){done++;const p=done/SRC.length;$('#lpct').textContent=Math.round(p*100)+' %';segs.forEach((s,i)=>s.classList.toggle('on',i<Math.round(p*8)))}
 Promise.all(SRC.map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{tickLoad();r()};i.src=s}))).then(()=>{
