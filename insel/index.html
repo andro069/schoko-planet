@@ -498,10 +498,11 @@ $('#next').onclick=()=>{clearFills();const i=(cur+1)%13;render(i);zoomTo(i);last
 addEventListener('keydown',e=>{if(vidOpen){if(e.key==='Escape')closeVideo();return}if(!sheetOpen)return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
 
 /* intro */
+function showSwipe(){if(!MOB)return;const sw=$('#swipe');sw.classList.add('on');let done=false;const off=()=>{if(done)return;done=true;sw.classList.remove('on');
+  mhint.classList.remove('gone');setTimeout(hideHint,6000)};setTimeout(off,3500);setTimeout(()=>addEventListener('pointerdown',off,{once:true}),400)}
 function showIntro(){const it=$('#intro');it.hidden=false;it.classList.remove('gone');$('#enter').focus()}
 $('#enter').onclick=()=>{const it=$('#intro');it.classList.add('gone');setTimeout(()=>it.hidden=true,450);
-  if(MOB){const sw=$('#swipe');sw.classList.add('on');let done=false;const off=()=>{if(done)return;done=true;sw.classList.remove('on');
-      mhint.classList.remove('gone');setTimeout(hideHint,6000)};setTimeout(off,3200);addEventListener('pointerdown',off,{once:true})}};
+  showSwipe()};
 $('#sign').onclick=showIntro;
 addEventListener('resize',fit);fit();setActive(0,false,true);
 
@@ -513,7 +514,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce){
 const SRC=['assets/island-poster.webp','assets/gull.webp','assets/fish.webp',...Array.from({length:13},(_,i)=>`assets/st${pad(i+1)}.webp`)];let done=0;const segs=[...document.querySelectorAll('#lbar i')];const t0=performance.now();
 function tick(){done++;const p=done/SRC.length;$('#lpct').textContent=Math.round(p*100)+' %';segs.forEach((s,i)=>s.classList.toggle('on',i<Math.round(p*8)))}
 Promise.all(SRC.map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{tick();r()};i.src=s}))).then(()=>{
-  setTimeout(()=>{$('#loader').classList.add('gone');requestAnimationFrame(frame);if(opened.size===0)showIntro()},Math.max(0,1200-(performance.now()-t0)))});
+  setTimeout(()=>{$('#loader').classList.add('gone');requestAnimationFrame(frame);if(opened.size===0)showIntro();else showSwipe()},Math.max(0,1200-(performance.now()-t0)))});
 })();
 </script>
 
