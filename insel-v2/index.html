@@ -84,6 +84,49 @@ html:not(.mob) #view{overflow:hidden;cursor:default}
 .places button:hover{background:var(--line)}
 .places button.done i{background:var(--sea);color:#fff}
 
+
+/* ---------- opener: fly in with the gull ---------- */
+body{background:#8fd0f2}
+#world>#ext{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 88%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 88%,transparent 100%)}
+#opener{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:auto;color:#fff}
+#opener.done{display:none}
+#opener .osky{position:absolute;inset:0;background:linear-gradient(180deg,#5fb8ea 0%,#9bd6f5 45%,#d9f1ff 100%)}
+#opener .bank{position:absolute;inset:-10% -20%;will-change:transform}
+#opener .cl{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#fff 0,#fff 55%,rgba(255,255,255,.85) 72%,rgba(255,255,255,0) 100%)}
+#opener .cl.sh{background:radial-gradient(closest-side,#e6f2fb 0,#e6f2fb 55%,rgba(220,236,248,.8) 72%,rgba(220,236,248,0) 100%)}
+.ogull{position:absolute;left:0;top:0;width:170px;height:187px;margin:-94px 0 0 -85px;background:url(assets/gull.webp) 0 0/680px 187px no-repeat;will-change:transform;filter:drop-shadow(0 18px 14px rgba(20,60,90,.25))}
+.otitle{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);display:grid;justify-items:center;gap:10px;text-align:center;padding:0 16px;pointer-events:none}
+.otitle small{font:800 .8rem var(--body);letter-spacing:.32em;text-transform:uppercase;color:#fff;opacity:0;text-shadow:0 1px 2px rgba(30,15,8,.8),0 2px 12px rgba(30,15,8,.6)}
+.otitle h2{margin:0;font:700 clamp(2.6rem,10vw,7rem)/.95 var(--display);color:#fff;
+  text-shadow:0 4px 0 #6b3a22,0 7px 0 #4a2617,0 14px 26px rgba(30,15,8,.45)}
+.otitle h2 .w{display:inline-block;white-space:nowrap}
+.otitle h2 .c{display:inline-block;opacity:0;transform:translateY(.6em) scale(.4) rotate(-10deg)}
+.otitle .sub{font:600 clamp(1rem,3.2vw,1.45rem) var(--display);background:var(--sun);color:var(--choc);padding:8px 20px;border-radius:999px;opacity:0;transform:translateY(12px) scale(.9);box-shadow:0 6px 18px rgba(30,15,8,.3)}
+#opener.title .otitle small{animation:oFade .7s ease forwards}
+#opener.title .otitle h2 .c{animation:oChar .75s cubic-bezier(.2,1.6,.35,1) forwards;animation-delay:calc(.15s + var(--i)*45ms)}
+#opener.title .otitle .sub{animation:oSub .6s cubic-bezier(.2,1.4,.4,1) .85s forwards}
+#opener.tout .otitle{transition:opacity .55s,transform .55s;opacity:0;transform:translateY(-75%) scale(1.06)}
+@keyframes oFade{to{opacity:1}}
+@keyframes oChar{to{opacity:1;transform:none}}
+@keyframes oSub{to{opacity:1;transform:none}}
+.ostat{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:6px;color:#2a5a78;font:600 1rem var(--display);transition:opacity .4s}
+.ostat i{display:block;width:160px;height:6px;border-radius:3px;background:rgba(42,90,120,.18);overflow:hidden}
+.ostat i b{display:block;height:100%;width:0;background:#2a8fb0;border-radius:3px;transition:width .3s}
+#opener.go .ostat{opacity:0}
+#oskip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));border:0;border-radius:999px;padding:9px 16px;
+  background:rgba(255,250,241,.85);color:var(--choc);font:600 .88rem var(--display);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s;box-shadow:0 4px 12px rgba(20,60,90,.2)}
+#opener.go #oskip{opacity:1;pointer-events:auto}
+html.op .hud,html.op .places,html.op .cards,html.op .cdots{opacity:0;pointer-events:none}
+.hud,.places,.cards,.cdots{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.9,.3,1)}
+html.op .hud.top{translate:0 -24px}html.op .places,html.op .cards{translate:0 30px}
+.pin{transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,scale .5s cubic-bezier(.3,1.7,.5,1)}
+html.op .pin{scale:0}
+#sizer{will-change:transform}
+html.mob .ogull{scale:.7}
+html.mob .otitle{gap:8px}
+html.mob .otitle small{letter-spacing:.16em;font-size:.64rem}
+@media (prefers-reduced-motion:reduce){#opener .bank,.ogull{display:none}}
+
 /* ---------- loader & intro ---------- */
 #loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a8fb0,#0f3d4a 75%);color:var(--paper);transition:opacity .6s}
 #loader.gone{opacity:0;pointer-events:none}
@@ -98,7 +141,7 @@ html:not(.mob) #view{overflow:hidden;cursor:default}
 .intro-card{background:var(--paper);border-radius:28px;max-width:520px;padding:28px 28px 26px;box-shadow:0 24px 60px rgba(10,30,40,.45)}
 .intro-card small{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
 .intro-card h2{margin:6px 0 10px;font:700 2.2rem/1.05 var(--display);color:var(--choc);text-wrap:balance}
-.intro-card p{margin:0 0 10px;line-height:1.55;color:#4b3326}
+.intro-card p{margin:0 0 20px;line-height:1.55;color:#4b3326}
 .intro-card ul{margin:4px 0 18px;padding:0;list-style:none;display:grid;gap:6px;color:#4b3326;font-size:.95rem}
 .intro-card li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sea);margin-right:10px;transform:translateY(-1px)}
 .cta{border:0;border-radius:999px;padding:13px 26px;background:var(--sea);color:#fff;font:600 1.1rem var(--display);cursor:pointer;box-shadow:0 4px 0 var(--sea-d)}
@@ -289,16 +332,18 @@ html.mob .nav button{padding:9px 13px;font-size:.85rem}
 </div></div>
 <div class="mhint gone" id="mhint">Wisch die Karten oder tipp auf einen Ort</div>
 
-<div id="loader" role="status"><div class="ld">
-  <div class="bar" id="lbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <p>Die Fähre legt gleich an …</p><small id="lpct">0 %</small>
-</div></div>
+<div id="opener" role="status" aria-label="Die Schoko-Insel wird geladen">
+  <div class="osky"></div><div class="bank" id="bankL"></div><div class="bank" id="bankR"></div>
+  <div class="ogull" id="ogull" aria-hidden="true"></div>
+  <div class="otitle" aria-hidden="true"><small>Infozentrum Schokolade präsentiert</small><h2 id="oT">Die Schoko-Insel</h2><span class="sub">Schoko-Fantasien-Umfrage</span></div>
+  <div class="ostat"><span id="lmsg">Die Möwe startet gleich …</span><i><b id="lbarb"></b></i></div>
+  <button id="oskip" type="button">Überspringen ›</button>
+</div>
 
 <div id="intro" hidden><div class="intro-card" role="dialog" aria-labelledby="introT">
   <small>Schoko-Fantasien-Umfrage</small>
   <h2 id="introT">Willkommen auf der Schoko-Insel</h2>
-  <p>Wir haben 2.062 Menschen gefragt, wie sie sich Schokolade in fantastischen Situationen vorstellen. Jede Antwort hat hier einen Ort bekommen.</p>
-  <ul><li>Klick auf einen Ort, und die Insel zeigt dir, wie Deutschland geantwortet hat.</li><li>Unten findest du alle 13 Orte auf einen Blick.</li><li>Schaffst du es, die ganze Insel zu entdecken?</li></ul>
+  <p>2.062 Menschen, 13 fantastische Fragen – und jede Antwort hat einen Ort auf der Insel. Tipp auf einen Ort und entdecke, wie Deutschland geantwortet hat.</p>
   <button class="cta" id="enter" type="button">Insel erkunden</button>
 </div></div>
 
@@ -328,6 +373,7 @@ html.mob .nav button{padding:9px 13px;font-size:.85rem}
 (()=>{
 const W=1920,H=1080;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('op');
 const $=s=>document.querySelector(s);const pad=n=>String(n).padStart(2,'0');
 const DK='Weiß nicht / keine Angabe';
 const Q=[
@@ -517,15 +563,50 @@ $('#enter').onclick=()=>{const it=$('#intro');it.classList.add('gone');setTimeou
 $('#sign').onclick=showIntro;
 addEventListener('resize',fit);fit();setActive(0,false,true);
 
+
+/* preloader + opener */
+const SRC=['assets/island-ext.webp','assets/island-poster.webp','assets/gull.webp','assets/fish.webp',...Array.from({length:13},(_,i)=>`assets/st${pad(i+1)}.webp`)];let done=0;const t0=performance.now();
+const op=$('#opener'),og=$('#ogull'),bankL=$('#bankL'),bankR=$('#bankR'),osky=op.querySelector('.osky');
+/* cloud banks: soft puffs, densest towards the middle so they fully cover the island at first */
+function puffs(el,side){let h='';const n=MOB?26:34;for(let i=0;i<n;i++){const r=Math.random(),x=side<0?r*62:38+r*62,y=Math.random()*100,w=26+Math.random()*30;
+  h+=`<span class="cl${Math.random()<.35?' sh':''}" style="left:${x-w/2}%;top:${y-w*0.3}%;width:${w}%;height:${w*0.62}%"></span>`}el.innerHTML=h}
+puffs(bankL,-1);puffs(bankR,1);
+(()=>{const h=$('#oT');let i=0;h.innerHTML=h.textContent.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="c" style="--i:${i++}">${c}</span>`).join('')+'</span>').join(' ')})();
+function tick(){done++;const p=done/SRC.length;$('#lbarb').style.width=Math.round(p*100)+'%'}
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, easeOut=k=>1-Math.pow(1-k,3), cl=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+const OP={t:0,go:false,end:false,idle:0,fr:0,pins:false,title:false,tout:false};
+function setSizer(sc,bl){const ox=view.scrollLeft+innerWidth/2,oy=innerHeight/2-(parseFloat(sizer.style.marginTop)||0);sizer.style.transformOrigin=`${ox}px ${oy}px`;
+  sizer.style.transform=sc===1?'':`scale(${sc})`;sizer.style.filter=bl>0.05?`blur(${bl}px)`:''}
+function opStep(dt){OP.fr+=dt*(OP.go?10:7);og.style.backgroundPositionX=(-(Math.floor(OP.fr)%4)*170)+'px';
+  const vw=innerWidth,vh=innerHeight;
+  if(!OP.go){OP.idle+=dt;og.style.transform=`translate(${vw*.5}px,${vh*.4+Math.sin(OP.idle*2.2)*12}px) scale(${MOB?1:1.7})`;return}
+  OP.t+=dt;const t=OP.t;
+  /* gull: takes off from the centre and crosses the screen, growing as it passes the camera */
+  const g=easeOut(cl(t,0,1.7)),gs=(MOB?1:1.7)*(1+g*1.1);
+  og.style.transform=`translate(${vw*.5+g*(vw*.75+300)}px,${vh*.4-g*vh*.18+Math.sin(t*5)*6}px) scale(${gs})`;
+  /* clouds part to the sides */
+  const c=ease(cl(t,.35,2.1));bankL.style.transform=`translateX(${-c*80}vw) scale(${1+c*.35})`;bankR.style.transform=`translateX(${c*80}vw) scale(${1+c*.35})`;
+  bankL.style.opacity=bankR.style.opacity=1-cl(t,1.5,2.3);osky.style.opacity=1-cl(t,.5,1.6);
+  /* camera dives down to the island */
+  const z=ease(cl(t,.3,3.2));setSizer(.62+.38*z,(1-cl(t,.3,2))*7);
+  if(t>1.25&&!OP.title){OP.title=true;op.classList.add('title')}
+  if(t>3.35&&!OP.tout){OP.tout=true;op.classList.add('tout')}
+  if(t>3.55&&!OP.pins){OP.pins=true;popPins()}
+  if(t>4.3)finishOpener()}
+function popPins(){const order=pins.map((p,i)=>i).sort((a,b)=>P[a].x-P[b].x);order.forEach((i,n)=>{pins[i].style.transitionDelay=`0s,0s,${n*.06}s`});
+  document.documentElement.classList.remove('op');setTimeout(()=>pins.forEach(p=>p.style.transitionDelay=''),1500)}
+function finishOpener(){if(OP.end)return;OP.end=true;setSizer(1,0);document.documentElement.classList.remove('op');op.classList.add('done');
+  setTimeout(()=>{if(opened.size===0)showIntro();else showSwipe()},MOB?350:450)}
+function startOpener(){if(reduce){op.style.transition='opacity .5s';op.style.opacity=0;setTimeout(finishOpener,500);return}
+  OP.go=true;op.classList.add('go');op.style.pointerEvents='none';$('#oskip').style.pointerEvents='auto'}
+$('#oskip').onclick=()=>{if(!OP.pins)popPins();finishOpener()};
+addEventListener('keydown',e=>{if(OP.go&&!OP.end&&e.key==='Escape'){if(!OP.pins)popPins();finishOpener()}});
 /* loop */
 let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce){gullStep(dt);fishStep(dt)}for(const f of fishes){}requestAnimationFrame(frame)}
-
-/* preloader */
-const SRC=['assets/island-ext.webp','assets/island-poster.webp','assets/gull.webp','assets/fish.webp',...Array.from({length:13},(_,i)=>`assets/st${pad(i+1)}.webp`)];let done=0;const segs=[...document.querySelectorAll('#lbar i')];const t0=performance.now();
-function tick(){done++;const p=done/SRC.length;$('#lpct').textContent=Math.round(p*100)+' %';segs.forEach((s,i)=>s.classList.toggle('on',i<Math.round(p*8)))}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!OP.end&&!reduce)opStep(dt);if(!reduce){gullStep(dt);fishStep(dt)}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 Promise.all(SRC.map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{tick();r()};i.src=s}))).then(()=>{
-  setTimeout(()=>{$('#loader').classList.add('gone');requestAnimationFrame(frame);if(opened.size===0)showIntro();else showSwipe()},Math.max(0,1200-(performance.now()-t0)))});
+  setTimeout(startOpener,Math.max(0,1100-(performance.now()-t0)))});
 })();
 </script>
 
