@@ -242,7 +242,7 @@ html.mob .nav button{padding:9px 13px;font-size:.85rem}
   <img src="assets/island-poster.webp" alt="Illustrierte Schoko-Insel mit Vulkan und Schokoladensee, Berghütte, Strandbar, Arena, Wetterstation, Café, Pariser Hotel, Marktstand, Pokalbühne, Freiluftkino, Tierwiese, Selfie-Steg, Segelboot und einem Willkommensschild." draggable="false">
   <video id="iv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <div class="fx" id="fx"></div>
-  <button class="sign" id="sign" type="button" aria-label="Über die Schoko-Typ-Umfrage 2025"></button>
+  <button class="sign" id="sign" type="button" aria-label="Über die Schoko-Fantasien-Umfrage"></button>
   <div id="pins"></div>
 </div></div></div></div>
 
@@ -260,7 +260,7 @@ html.mob .nav button{padding:9px 13px;font-size:.85rem}
 </div></div>
 
 <div id="intro" hidden><div class="intro-card" role="dialog" aria-labelledby="introT">
-  <small>Schoko-Typ-Umfrage 2025</small>
+  <small>Schoko-Fantasien-Umfrage</small>
   <h2 id="introT">Willkommen auf der Schoko-Insel</h2>
   <p>Wir haben 2.062 Menschen gefragt, wie sie sich Schokolade in fantastischen Situationen vorstellen. Jede Antwort hat hier einen Ort bekommen.</p>
   <ul><li>Klick auf einen Ort, und die Insel zeigt dir, wie Deutschland geantwortet hat.</li><li>Unten findest du alle 13 Orte auf einen Blick.</li><li>Schaffst du es, die ganze Insel zu entdecken?</li></ul>
@@ -276,7 +276,7 @@ html.mob .nav button{padding:9px 13px;font-size:.85rem}
     <p class="q" id="qQ"></p>
     <div class="rows" id="qRows"></div>
     <p class="insight" id="qIns"></p>
-    <p class="src">Repräsentative Online-Umfrage von YouGov im Auftrag des Infozentrums Schokolade, n = 2.062, 24.–26.11.2025. Rundungsbedingt ergeben die Werte nicht immer 100 %.</p>
+    <p class="src">Repräsentative Online-Umfrage von YouGov im Auftrag des Infozentrums Schokolade, n = 2.062. Rundungsbedingt ergeben die Werte nicht immer 100 %.</p>
   </div>
   <div class="art">
     <div class="stagec" id="qArt"></div>
@@ -318,7 +318,7 @@ const Q=[
   a:[['Romanze','Du schenkst der Schokolade ein Lächeln, sie schenkt dir dafür Liebe auf den ersten Biss',49],['Fantasy','Die Schokolade wird von einem Drachen bewacht und du musst den süßen Schatz aus seiner Höhle klauen',14],['Action-Thriller','Kannst du die Schokolade schnell genug aus der Verpackung befreien, bevor sie schmilzt?',14],['Drama','Liebt dich die Schokolade so sehr wie du sie?',10],[DK,13]]},
  {cat:'Schoko-Nerd-Frage 4',t:'Deine Schoko-TV-Serie',q:'Wie würde eine TV-Show mit Ihnen und Schokolade heißen?',
   a:[['„Die Schokoladenjäger – auf Beutezug im Supermarkt“','Ein Warentester im Einsatz',33],['„Einmal Liebe, Zartbitter bitte!“','Eine Romanze voller Leidenschaft, Schokolade und Intrigen',28],['„Die Kakao-Kommune“','Mockumentary über eine Schokoladenmanufaktur, in der ein Kollege verrückter ist als der andere',14],['„Chocosaurus Maximus“','Familien-Comedyserie mit einem Satansbraten und seinen Schoko-Streichen',9],[DK,15]]},
- {cat:'Schoko-Nerd-Frage 5',t:'Deine Schoko-Olympiade',q:'Wenn es eine Schokoladen-Olympiade gäbe, was wäre Ihre Disziplin?',
+ {cat:'Schoko-Nerd-Frage 5',t:'Deine Choco Games',q:'Wenn es Choco Games gäbe, was wäre Ihre Disziplin?',
   a:[['Schokokugel-Gewichtheben','Hier kannst du beweisen, wie viele Kilogramm Schokolade du wirklich pressen kannst',33],['Schokowellen-Surfen','Durch die Zähflüssigkeit der Schokolade eine besondere Herausforderung',26],['Schoko-Ninja-Parcours','Die Schoko-Tafel auf dem Kopf balancieren, während du springst, hangelst und rennst',18],[DK,23]]},
  {cat:'Schoko-Nerd-Frage 6',t:'Dein Schoko-Influencer-Video',q:'Wenn Sie ein Schokoladen-Influencer wären, was wäre Ihr erstes Video?',
   a:[['„Der ultimative Produkttester“','Ich probiere JEDE Schokoladensorte in meinem Supermarkt',34],['„Versteckstrategien“','Wie ich meine Schokolade vor Mitbewohnern (oder Partnern) schütze',17],['„Der Schokoladen-Detektiv“','Wer hat das letzte Stück gegessen?',16],['„Schoko-Selfie“','100 Versuche bis zum perfekten Bild von mir und meiner Lieblingsschoki',16],[DK,17]]},
