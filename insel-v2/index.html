@@ -38,6 +38,8 @@ html:not(.mob) #view{overflow:hidden;cursor:default}
 #world>img,#world>video{position:absolute;inset:0;width:1920px;height:1080px;max-width:none;user-select:none;-webkit-user-drag:none}
 #world>video{opacity:0;transition:opacity .8s}
 #world>video.live{opacity:1}
+#ip{transition:opacity .6s}
+#world:has(#iv.live)>#ip{opacity:0}
 .fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .gull{position:absolute;left:0;top:0;width:170px;height:187px;background:url(assets/gull.webp) 0 0/680px 187px no-repeat;will-change:transform}
 .fish{position:absolute;left:0;top:0;width:120px;height:180px;margin:-90px 0 0 -60px;will-change:transform}
@@ -246,7 +248,7 @@ html.mob .nav button{padding:9px 13px;font-size:.85rem}
 
 <div id="view"><div id="sizer"><div id="stage"><div id="world">
   <img id="ext" src="assets/island-ext.webp" alt="" aria-hidden="true" draggable="false">
-  <img src="assets/island-poster.webp" alt="Illustrierte Schoko-Insel mit Vulkan und Schokoladensee, Berghütte, Strandbar, Arena, Wetterstation, Café, Pariser Hotel, Marktstand, Pokalbühne, Freiluftkino, Tierwiese, Selfie-Steg, Segelboot und einem Willkommensschild." draggable="false">
+  <img id="ip" src="assets/island-poster.webp" alt="Illustrierte Schoko-Insel mit Vulkan und Schokoladensee, Berghütte, Strandbar, Arena, Wetterstation, Café, Pariser Hotel, Marktstand, Pokalbühne, Freiluftkino, Tierwiese, Selfie-Steg, Segelboot und einem Willkommensschild." draggable="false">
   <video id="iv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <div class="fx" id="fx"></div>
   <button class="sign" id="sign" type="button" aria-label="Über die Schoko-Fantasien-Umfrage"></button>
