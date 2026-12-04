@@ -220,7 +220,7 @@ html.mob .otitle small{letter-spacing:.16em;font-size:.64rem}
 #vid.on{opacity:1;pointer-events:auto}
 .vbox{position:relative;height:min(100%,780px);aspect-ratio:9/16;max-width:100%;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.92);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
 #vid.on .vbox{transform:none}
-.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.vbox video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .vbox .vph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:var(--paper);
   background:linear-gradient(170deg,#2a8fb0,#13525b 55%,#3a2014)}
 .vph strong{font:600 1.3rem/1.2 var(--display)}.vph span{font-size:.9rem;opacity:.8}
@@ -508,11 +508,12 @@ const ANIM=[['beat',2.2,'50% 55%'],['ring',2.6,'50% 30%'],['bob',3.2,'50% 60%'],
 const STAR='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 /* vertical videos per question: put a file path (e.g. 'assets/video03.mp4') to show the button,
    'demo' shows a placeholder, '' hides the button */
-const VIDEO=Array(13).fill('demo');
+const VIDEO=Array(13).fill('');
+VIDEO[11]='assets/choco-games.mp4';   /* Frage 12 · Choco Games */
 const vid=$('#vid'),vBox=$('#vBox');let vidOpen=false,vLast=null;
 function openVideo(){const i=cur,v=VIDEO[i];if(!v)return;vLast=document.activeElement;
   vBox.innerHTML=v==='demo'?`<div class="vph"><img src="assets/st${pad(i+1)}.webp" alt=""><strong>${Q[i].t}</strong><span>Hier läuft später das Hochkant-Video zur Frage.</span></div>`
-    :`<video src="${v}" controls autoplay playsinline preload="metadata"></video>`;
+    :`<video src="${v}" poster="${v.replace(/\.mp4$/,'-poster.jpg')}" controls autoplay playsinline preload="metadata"></video>`;
   vidOpen=true;vid.classList.add('on');vid.setAttribute('aria-hidden','false');$('#vClose').focus()}
 function closeVideo(){if(!vidOpen)return;vidOpen=false;const v=vBox.querySelector('video');if(v)v.pause();vid.classList.remove('on');vid.setAttribute('aria-hidden','true');
   setTimeout(()=>{if(!vidOpen)vBox.innerHTML=''},300);(vLast||$('#vOpen')).focus()}
